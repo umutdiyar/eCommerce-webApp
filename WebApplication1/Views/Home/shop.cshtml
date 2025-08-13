@@ -1,0 +1,83 @@
+@using WebApplication1.Models
+@model List<WebApplication1.Models.Urunler>
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "Güvenli Alışverişin Tek Adresi";
+
+}
+
+@section Scripts{
+    <script type="text/javascript">
+        var isLoggedIn = document.cookie.indexOf('sessionToken=') !== -1;
+    </script>
+}
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Css Styles -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="~/css/nice-select.css" type="text/css">
+<link rel="stylesheet" href="~/css/slicknav.min.css" type="text/css">
+<link rel="stylesheet" href="~/css/style.css" type="text/css">
+<link rel="icon" type="image/png" href="~/img/TrendKöşesi_favicon.png" />
+<style>
+    .btn:hover{
+        color: #7d0001;
+        font-weight:bold;
+    }
+</style>
+<!-- Shop Section Begin -->
+<section class="shop spad" style="margin-left:20%;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-9">
+                <div class="row">
+                    @foreach (var urunler in Model)
+                    {
+                        <div class="col-lg-4 col-md-6 col-sm-6">
+                            <div class="product__item">
+                                <div class="product__item__pic set-bg">
+                                    <img src="@Url.Content("~/img/product/" + urunler.ImageUrl)" alt="@urunler.productName">
+                                    <ul class="product__hover">
+                                        <li><a href="#"><img src="img/icon/heart.png" alt=""></a></li>
+                                        <li><a href="#"><img src="img/icon/compare.png" alt=""><span>Compare</span></a></li>
+                                        <li><a href="#"><img src="img/icon/search.png" alt=""></a></li>
+                                    </ul>
+                                </div>
+                                <div style="padding-bottom:25px;">
+                                    <h6 class="mt-4" style="font-size:16px; font-weight:600; margin-left:15px">@urunler.productName</h6>
+                                    @using (Html.BeginForm("addSepet", "Home", new { id = urunler.Id }))
+                                    {
+                                        <button type="submit" class="btn" style="border:0px; color:#e53637; font-size:16px; background-color:white;">+ Sepete Ekle</button>
+                                    }
+                                    <h5 class="fw-bold" style="margin-left:15px">@urunler.productPrice.ToString() TL</h5> <!-- Ürün fiyatını göster -->
+
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        $("#myDiv").click(function () {
+            window.location.href = "/OtherPage"; // Diğer sayfanın URL'si
+        });
+    });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.nicescroll/3.7.6/jquery.nicescroll.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/countdown/2.2.0/countdown.min.js"></script>
+<script src="js/jquery.slicknav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mixitup/3.3.1/mixitup.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="js/main.js"></script>

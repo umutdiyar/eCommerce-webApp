@@ -1,0 +1,236 @@
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "Kart Bilgileri";
+
+}
+<link rel="stylesheet" href="~/css/style.css" type="text/css">
+<link rel="icon" type="image/png" href="~/img/TrendKöşesi_favicon.png" />
+
+<style>
+    .submit {
+        color: #333;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .submit:hover {
+            color: #FF4B2B;
+            cursor: pointer;
+        }
+
+    .credit-card {
+        position: relative;
+        width: 400px;
+        height: 175px;
+        background-color: #f0f0f0;
+        border-radius: 15px;
+        padding: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .credit-card .card-number {
+            position: absolute;
+            top: 100px;
+            left: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #555;
+        }
+
+        .credit-card .card-holder,
+        .credit-card .card-expiration-date {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .credit-card .card-cvv {
+            position: absolute;
+            bottom: 30px;
+            right: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+
+    .shop-services.section {
+        padding: 80px 0 0px 0;
+        background: #fff;
+    }
+
+    .shop-services.home {
+        padding: 60px 0;
+        background: #F6F7FB;
+    }
+
+    .shop-services .single-service {
+        position: relative;
+        padding-left: 65px;
+    }
+
+        .shop-services .single-service i {
+            height: 50px;
+            width: 50px;
+            line-height: 50px;
+            text-align: center;
+            color: #333;
+            background: transparent;
+            border-radius: 100%;
+            display: block;
+            font-size: 32px;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .shop-services .single-service h4 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            line-height: 22px;
+            color: #333;
+        }
+
+        .shop-services .single-service p {
+            color: #898989;
+            line-height: 28px;
+            font-size: 14px;
+        }
+</style>
+
+
+<div class="container pb-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6 p-3 p-lg-5">
+            <h2 class="h3 mb-3 text-black">Kart Bilgilerini Giriniz</h2>
+            <div class="credit-card">
+                <div class="card-number">#### #### #### ####</div>
+                <div class="card-holder">Ad Soyad</div>
+                <div class="card-expiration-date" style="bottom: 5%;">MM/YY</div>
+                <div class="card-cvv">CVV</div>
+            </div>
+            <form id="push" action="/home/krediKartiBilgi" method="post">
+                <div class="form-group mt-4 mb-2">
+                    <label for="cardNumber">Kart Numarası</label>
+                    <input type="text" class="form-control" id="cardNumber" oninput="this.value = this.value.replace(/\D/g, '')" name="kartNumarasi" maxlength="16" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6 mb-2">
+                        <label for="cardHolder">Kart Sahibinin Adı Soyadı</label>
+                        <input type="text" class="form-control" id="cardHolder" name="kartKullaniciAdi" oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g, '');" required>
+                    </div>
+                    <div class="form-group col-md-6 mb-2">
+                        <label for="expirationDate">Son Kullanma Tarihi</label>
+                        <input type="text" class="form-control" id="expirationDate" name="sonTarih" maxlength="5" placeholder="MM/YY" oninput="this.value = this.value.replace(/\D/g, '/')" required>
+                    </div>
+                </div>
+                <div class="form-group col-md-6 mb-4">
+                    <label for="cvv">CVV</label>
+                    <input type="text" class="form-control" id="cvv" name="cvv" maxlength="3" required oninput="this.value = this.value.replace(/\D/g, '')">
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col text-start">
+                    <a class="submit" href="@Url.ActionLink("orderConfirmation", "Home")">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M11.6187 6.49372C11.9604 6.15201 11.9604 5.59799 11.6187 5.25628C11.277 4.91457 10.723 4.91457 10.3813 5.25628L4.25628 11.3813C3.91457 11.723 3.91457 12.277 4.25628 12.6187L10.3813 18.7437C10.723 19.0854 11.277 19.0854 11.6187 18.7437C11.9604 18.402 11.9604 17.848 11.6187 17.5063L6.98744 12.875H18.9297C19.3827 12.875 19.75 12.4832 19.75 12C19.75 11.5168 19.3827 11.125 18.9297 11.125H6.98744L11.6187 6.49372Z"
+                                  fill="currentColor" />
+                        </svg>
+                        Geri Dön
+                    </a>
+                </div>
+                <div class="col text-end">
+                    <button form="push" type="submit" class="submit" style="border:0px; background-color:white;">
+                        Ödemeyi Tamamla
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" style="margin-left: 5px;" viewBox="0 0 24 24" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                  d="M22.6171 2.54447C23.0068 2.88542 23.0462 3.4777 22.7053 3.86736L14.7186 12.995C13.9651 13.8561 12.6753 13.991 11.7599 13.3045L7.68724 10.25C7.27303 9.93935 7.18908 9.35173 7.49974 8.93751C7.8104 8.5233 8.39803 8.43935 8.81224 8.75001L12.8849 11.8045C13.0156 11.9026 13.1999 11.8833 13.3076 11.7603L21.2942 2.63266C21.6352 2.24301 22.2274 2.20352 22.6171 2.54447Z"
+                                  fill="currentColor" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                  d="M14.4264 2.94445C12.5343 2.43746 10.531 2.53588 8.69766 3.22588C6.86436 3.91589 5.29325 5.16281 4.20497 6.79153C3.1167 8.42025 2.56593 10.3489 2.63002 12.3067C2.69411 14.2645 3.36985 16.1531 4.56231 17.7071C5.75478 19.2612 7.40409 20.4027 9.27858 20.9713C11.1531 21.5399 13.1586 21.5071 15.0135 20.8775C16.8684 20.2478 18.4795 19.053 19.6204 17.4607C20.7614 15.8685 21.375 13.9588 21.375 12C21.375 11.4822 21.7947 11.0625 22.3125 11.0625C22.8303 11.0625 23.25 11.4822 23.25 12C23.25 14.3506 22.5137 16.6422 21.1445 18.5529C19.7753 20.4636 17.8421 21.8974 15.6162 22.653C13.3903 23.4085 10.9837 23.4479 8.7343 22.7656C6.4849 22.0832 4.50574 20.7134 3.07478 18.8486C1.64381 16.9837 0.832936 14.7174 0.756026 12.3681C0.679116 10.0187 1.34004 7.7043 2.64597 5.74984C3.9519 3.79537 5.83724 2.29906 8.03719 1.47106C10.2371 0.643056 12.6412 0.524953 14.9117 1.13334C15.4118 1.26734 15.7086 1.78141 15.5746 2.28153C15.4406 2.78166 14.9266 3.07846 14.4264 2.94445Z"
+                                  fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="shop-services section home">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="single-service">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <h4>Kargo Bedava</h4>
+                    <p>1000 TL Üstü</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="single-service">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <h4>Ücretsiz İade</h4>
+                    <p>30 gün içerisinde</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="single-service">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h4>Güvenli Ödeme</h4>
+                    <p>100% Güvenli Ödeme</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="single-service">
+                    <i class="fa-solid fa-tags"></i>
+                    <h4>En İyi Satış Pazarı</h4>
+                    <p>Güvenilir Fiyat Desteği</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    // Kredi kartı formunun animasyonu
+    $(document).ready(function () {
+        $('#cardNumber').on('input', function () {
+            var cardNumber = $(this).val();
+            $('.card-number').text(cardNumber.padEnd(16, '*').match(/.{1,4}/g).join(' '));
+        });
+
+        $('#cardHolder').on('input', function () {
+            var cardHolder = $(this).val();
+            $('.card-holder').text(cardHolder || 'Ad Soyad');
+        });
+
+        $('#expirationDate').on('input', function () {
+            var expirationDate = $(this).val();
+            $('.card-expiration-date').text(expirationDate || 'MM/YY');
+        });
+
+        $('#cvv').on('input', function () {
+            var cvv = $(this).val();
+            $('.card-cvv').text(cvv || 'CVV');
+        });
+    });
+
+    // Form gönderildiğinde
+    $('#creditCardForm').submit(function (event) {
+        event.preventDefault(); // Formun varsayılan davranışını engelle
+        // Form verilerini al
+        var formData = $(this).serialize();
+        // Burada form verilerini bir API'ye gönderebilirsiniz veya istediğiniz işlemleri yapabilirsiniz
+        // Örneğin:
+        console.log(formData);
+        alert('Ödeme işlemi tamamlandı!');
+    });
+</script>
+

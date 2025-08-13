@@ -1,0 +1,56 @@
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "Bizimle İletişime Geçin";
+
+}
+<link rel="icon" type="image/png" href="~/img/TrendKöşesi_favicon.png" />
+
+
+<div class="map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96515.0662467927!2d29.356689999999997!3d40.89171294999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cad9a716174373%3A0x1df73419f1930424!2zVHV6bGEvxLBzdGFuYnVs!5e0!3m2!1str!2str!4v1709837902169!5m2!1str!2str"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<section class="contact spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-6">
+                <div class="contact__text">
+                    <div class="section-title">
+                        <span>Bilgilendirme</span>
+                        <h2>Bize Ulaşın</h2>
+                        <p>
+                            Sizden haber almayı dört gözle bekliyoruz! <br> Sorularınızı, geri bildirimlerinizi veya
+                            herhangi bir konuda bize ulaşmak için buradayız.
+                        </p>
+                    </div>
+                    <ul>
+                        <li>
+                            <h4>Tuzla / İstanbul</h4>
+                            <p>Yayla, Durmaz Sk. No:17, 34944 <br />+0216-568-1224</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6">
+                <div class="contact__form">
+                    <form action="Contact" method="post">
+                        <div class="row">
+                            <div class="col-lg-6 rounded-lg">
+                                <input type="text" placeholder="Ad Soyad" name="ad">
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="text" placeholder="E-posta adresiniz..." name="soyad">
+                            </div>
+                            <div class="col-lg-12">
+                                <textarea placeholder="Mesajınız..." name="mesaj" ></textarea>
+                                <button type="submit" class="site-btn">Mesaj Gönder</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
