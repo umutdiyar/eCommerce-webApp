@@ -35,7 +35,7 @@ This project is a modern e-commerce web application designed to provide a seamle
 To run the app locally:
 
 ```bash
-git clone [https://github.com/umutdiyar/weather-app.git](https://github.com/umutdiyar/eCommerce-webApp.git)
+git clone (https://github.com/umutdiyar/eCommerce-webApp.git)
 cd eCommerce-webApp.git
 npm install
 npm start
